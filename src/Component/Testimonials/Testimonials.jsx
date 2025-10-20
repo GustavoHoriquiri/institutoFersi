@@ -19,7 +19,7 @@ const slideForward = ()=>{
     slider.current.style.transform = `translatex(${tx}%)`
 }
 const slideBackward = ()=>{
-    if(tx < -0){
+    if(tx < 0){
         tx += 25;
     }
     slider.current.style.transform = `translatex(${tx}%)`

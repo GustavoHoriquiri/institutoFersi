@@ -31,6 +31,7 @@
     opacity: 0;
     padding-top: 70%;
     transition: 0.4s;
+    z-index:1000;
 
 
     font-family: 'Montserrat', sans-serif;
