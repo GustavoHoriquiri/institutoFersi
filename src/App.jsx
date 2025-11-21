@@ -3,13 +3,15 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
-import Home from "./pages/Home.jsx";
+// IMPORTS CORRIGIDOS
+import Home from "./pages/home.jsx";
 import Servicos from "./pages/Servicos/Servicos.jsx";
 import Dashboard from "./pages/dashboard/dashboard.jsx";
-import Admin from "./pages/admin/admin.jsx"; // 🔹 adiciona página de admin
+import Admin from "./pages/Admin/Admin.jsx";
+
 import WhatsAppButton from "./Component/WhatsAppButton/WhatsAppButton.jsx";
 import ScrollToTop from "./Component/utils/ScrollToTop.jsx";
-import PrivateRoute from "./Component/utils/PrivateRoute.jsx"; // 🔹 import da proteção
+import PrivateRoute from "./Component/utils/PrivateRoute.jsx";
 
 function App() {
   const location = useLocation();
@@ -17,25 +19,24 @@ function App() {
     location.pathname
   );
 
-  // 🎬 Inicializa o AOS (animação ao rolar)
+  // AOS (animações)
   useEffect(() => {
     AOS.init({
-      duration: 1000, // duração da animação em ms
-      once: true, // anima apenas na primeira vez
-      easing: "ease-in-out", // movimento suave
-      offset: 80, // distância antes de começar o efeito
+      duration: 1000,
+      once: true,
+      easing: "ease-in-out",
+      offset: 80,
     });
     AOS.refresh();
   }, []);
 
   return (
     <>
-      {/* 🔝 Faz o scroll voltar ao topo a cada troca de rota */}
+      {/* Scroll para o topo */}
       <ScrollToTop />
 
-      {/* Rotas principais */}
+      {/* ROTAS */}
       <Routes>
-        {/* Página inicial */}
         <Route path="/" element={<Home />} />
         <Route path="/servicos" element={<Servicos />} />
 
@@ -60,7 +61,6 @@ function App() {
         />
       </Routes>
 
-      {/* Botão do WhatsApp (oculta em certas rotas) */}
       {!hideWhats && <WhatsAppButton />}
     </>
   );
