@@ -1,0 +1,130 @@
+.servicos-wrapper {
+  background-color: #f8f9fc;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar-servicos {
+  background: linear-gradient(90deg, #0a1f63, #1129a6);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 100px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap; /* <-- impede o texto de quebrar linha */
+}
+
+.navbar-logo img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.navbar-logo h1 {
+  font-size: 1.6rem;
+  color: white;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+  white-space: nowrap; /* <-- garante que o texto fique numa linha só */
+}
+
+
+.btn-voltar {
+  background: #ff4444;
+  border: none;
+  color: #ffffff;
+  padding: 6px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-voltar:hover {
+  background: #ff2222;
+  transform: scale(1.05);
+}
+
+/* Conteúdo */
+.conteudo-servicos {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin: 40px auto;
+  width: 90%;
+}
+
+.secao-servico {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s ease;
+}
+
+/* Alternância de layout */
+.normal {
+  flex-direction: row;
+}
+
+.invertido {
+  flex-direction: row-reverse;
+}
+
+/* Alternância de cores */
+.fundo-branco {
+  background-color: #ffffff;
+}
+
+.fundo-azul {
+  background-color: #eef3ff;
+}
+
+/* Texto */
+.texto-servico {
+  flex: 1;
+  padding: 20px;
+}
+
+.texto-servico h2 {
+  color: #023e8a;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.texto-servico p {
+  color: #333;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Imagem */
+.imagem-servico img {
+  width: 400px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 900px) {
+  .secao-servico {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .imagem-servico img {
+    width: 80%;
+    margin-top: 20px;
+  }
+}

@@ -1,0 +1,404 @@
+/* ===============================
+   CONTAINER E ESTRUTURA GERAL
+================================= */
+.admin-container {
+  min-height: 100vh;
+  background-color: #f5f8fc;
+  font-family: "Poppins", sans-serif;
+  color: #222;
+}
+
+.admin-header {
+  background: linear-gradient(90deg, #002b7a, #0051ff);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.admin-header h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logout-btn {
+  background: #ff4444;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #ff2222;
+  transform: scale(1.05);
+}
+
+/* ===============================
+   CONTEÚDO PRINCIPAL
+================================= */
+.admin-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.admin-main h2 {
+  text-align: center;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+/* ===============================
+   CARDS DE ESTATÍSTICA
+================================= */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: white;
+  padding: 16px 25px; /* reduzido */
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  width: 260px; /* opcional, deixa mais proporcional */
+  height: 130px; /* 🔥 define a altura menor */
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centraliza conteúdo */
+}
+
+.card:hover {
+  transform: scale(1.05);
+  background-color: #f8faff;
+}
+.card h3 {
+  color: #004aad;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* ===============================
+   BOTÕES DE SEÇÃO (ESTILO CLEAN)
+================================= */
+.section-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.section-buttons button {
+  background: #004aad;
+  color: white;
+  font-weight: 600;
+  padding: 12px 36px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.section-buttons button:hover {
+  background: #003a8a;
+  transform: translateY(-1px);
+}
+
+.section-buttons button.active {
+  background: #012e6e;
+  transform: scale(1.03);
+}
+
+.icon-btn {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+
+/* ===============================
+   SEÇÃO DE CLIENTES
+================================= */
+.clientes-section {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.clientes-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #004aad;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.titulo-icon {
+  font-size: 22px;
+  color: #004aad;
+}
+
+/* ===============================
+   FILTROS DE BUSCA
+================================= */
+.filtros {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filtros input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.filtros input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+}
+
+/* ===============================
+   TABELA DE CLIENTES
+================================= */
+.tabela-clientes {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.tabela-clientes th {
+  background: #004aad;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  border-radius: 8px 8px 0 0;
+}
+
+.tabela-clientes td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.tabela-clientes tr:hover td {
+  background-color: #f4f9ff;
+}
+
+/* ===============================
+   PAGINAÇÃO
+================================= */
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.paginacao button {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.paginacao button:hover {
+  background: #e9f2ff;
+}
+
+.paginacao button.ativo {
+  background: #004aad;
+  color: white;
+  border-color: #004aad;
+  font-weight: bold;
+}
+
+.paginacao button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===============================
+   RESPONSIVIDADE
+================================= */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-buttons {
+    flex-direction: column;
+  }
+
+  .clientes-section {
+    padding: 20px;
+  }
+
+  .filtros {
+    flex-direction: column;
+  }
+}
+/* ===============================
+   AÇÕES DE CLIENTE
+================================= */
+.acoes {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-editar,
+.btn-excluir {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.btn-editar {
+  color: #fbbf24; /* amarelo dourado */
+}
+
+.btn-editar:hover {
+  color: #f59e0b;
+  transform: scale(1.2);
+}
+
+.btn-excluir {
+  color: #6b7280; /* cinza */
+}
+
+.btn-excluir:hover {
+  color: #ef4444; /* vermelho */
+  transform: scale(1.2);
+}
+.linha-edicao {
+  background-color: #f7f9fc;
+}
+
+.form-edicao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+}
+
+.form-edicao input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.acoes-edicao {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-salvar,
+.btn-cancelar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-salvar {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-salvar:hover {
+  background-color: #005dc1;
+}
+
+.btn-cancelar {
+  background-color: #ccc;
+}
+
+.btn-cancelar:hover {
+  background-color: #999;
+}
+/* ======================================
+   HISTÓRICO DE CONSULTAS (ADMIN)
+====================================== */
+
+.btn-filtrar {
+  background: #004aad;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-filtrar:hover {
+  background: #003a8a;
+  transform: scale(1.03);
+}
+
+.tabela-consultas th,
+.tabela-consultas td {
+  text-align: left;
+}
+
+.tabela-consultas th {
+  background-color: #004aad;
+  color: white;
+  padding: 12px;
+}
+
+.tabela-consultas td {
+  padding: 10px;
+  background-color: white;
+  border-bottom: 1px solid #eee;
+}
+
+.tabela-consultas tr:hover td {
+  background-color: #f2f6ff;
+}

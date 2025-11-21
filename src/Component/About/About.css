@@ -1,59 +1,169 @@
-.about{
-    margin: 100px auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 90%;
-    font-family: 'Montserrat', sans-serif;
+.about {
+  margin: 120px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 88%;
+  font-family: 'Montserrat', sans-serif;
+  gap: 70px;
+  position: relative;
+  z-index: 2;
 }
-.about-left{
-    flex-basis: 40%;
-    position: relative;
+
+/* 🔹 Efeito de fundo sutil com gradiente */
+.about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 40%, rgba(33, 46, 160, 0.08), transparent 70%),
+              radial-gradient(circle at 80% 60%, rgba(33, 46, 160, 0.05), transparent 70%);
+  z-index: 0;
+  pointer-events: none;
 }
-.about-right{
-    flex-basis: 56%;
+
+/* =============================
+   LADO ESQUERDO (IMAGEM)
+   ============================= */
+.about-left {
+  flex-basis: 45%;
+  position: relative;
+  z-index: 1;
 }
-.about-img{
-    width: 100%;
-    border-radius: 5%;
+
+.about-img {
+  width: 100%;
+  border-radius: 28px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+  transition: all 0.6s ease;
+  position: relative;
+  overflow: hidden;
 }
-.play-icon{
-    width: 60px;
-    position: absolute;
-    top: 50%;
+
+/* 🔹 Brilho suave ao passar o mouse */
+.about-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.about-img:hover::after {
+  opacity: 1;
+  animation: imgShine 1.8s linear infinite;
+}
+
+@keyframes imgShine {
+  0% { transform: translateX(-100%) rotate(0deg); }
+  100% { transform: translateX(100%) rotate(360deg); }
+}
+
+.about-img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+}
+
+/* =============================
+   LADO DIREITO (TEXTO)
+   ============================= */
+.about-right {
+  flex-basis: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtítulo */
+.about-right h3 {
+  font-weight: 700;
+  font-size: 17px;
+  color: #2c3aff;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+/* Título */
+.about-right h2 {
+  font-size: 2.2rem;
+  color: #0d1757;
+  margin-bottom: 25px;
+  line-height: 1.3;
+  font-weight: 800;
+  position: relative;
+}
+
+/* 🔹 Linha decorativa animada sob o título */
+.about-right h2::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #2d33d1, #7a83ff);
+  border-radius: 3px;
+  animation: growLine 2s ease-in-out infinite alternate;
+}
+
+@keyframes growLine {
+  0% { width: 40px; opacity: 0.6; }
+  100% { width: 80px; opacity: 1; }
+}
+
+/* Parágrafos */
+.about-right p {
+  color: #4b4b4b;
+  margin-bottom: 18px;
+  line-height: 1.75;
+  font-size: 1.05rem;
+  font-weight: 400;
+  max-width: 95%;
+  text-align: justify;
+  animation: fadeUp 1s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Destaques dentro do texto */
+.about-right p strong {
+  color: #001a7d;
+  font-weight: 700;
+}
+
+/* =============================
+   RESPONSIVIDADE
+   ============================= */
+@media (max-width: 900px) {
+  .about {
+    flex-direction: column;
+    text-align: center;
+    gap: 50px;
+  }
+
+  .about-left,
+  .about-right {
+    flex-basis: 100%;
+  }
+
+  .about-img {
+    width: 92%;
+    margin: 0 auto;
+  }
+
+  .about-right h2 {
+    font-size: 1.8rem;
+  }
+
+  .about-right h2::after {
     left: 50%;
-    transform: translate(-50%,-50%);
-    cursor: pointer;
-}
-.about h3{
-    font-weight: 600;
-    font-weight: 16px;
-    color: #212EA0;
-}
-.about h2{
-    font-size: 35px;
-    color: #000F38;
-    margin: 10px 0;
-    max-width: 400px;
-}
-.about p{
-    color: #676767;
-    margin-bottom: 15px;
-}
+    transform: translateX(-50%);
+  }
 
-/*-------media query--------*/
-
-@media (max-width: 800px){
-    .about{
-        flex-direction: column;
-    }
-    .about-left{
-        flex-basis: 100%;
-        margin: 20px;
-        order: 2;
-    }
-    .about-right{
-        flex-basis: 100%;
-        margin: 20px;
-    }
+  .about-right p {
+    text-align: center;
+  }
 }

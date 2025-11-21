@@ -1,29 +1,126 @@
-.footer{
-    margin: 10px auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 1px solid #797979;
-    padding: 15px 0;
-    font-family: 'Montserrat', sans-serif;
-}
-.footer ul li{
-    list-style: none;
-    display: inline-block;
-    margin-left: 20px;
+.footer-premium {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: linear-gradient(180deg, #1a27a0 0%, #0c155f 100%);
+  color: #ffffff;
+  padding: 50px 0 40px;
+  text-align: center;
+  border-radius: 26px 26px 0 0; /* 🔹 mais suave e moderna */
+  margin-top: 60px;
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  font-family: 'Montserrat', sans-serif;
+  position: relative;
+  overflow: hidden;
 }
 
-/*-------media query--------*/
+/* ✨ Efeito de brilho sutil animado no fundo */
+.footer-premium::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1), transparent 70%);
+  animation: shineMove 10s infinite linear;
+  z-index: 0;
+}
 
-@media (max-width: 600px){
-    .footer{
-        display: block;
-        text-align: center;
-    }
-    .footer ul li{
-        margin: 10px;
-    }
-    .footer ul{
-        margin-top: 10px;
-    }
+@keyframes shineMove {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* conteúdo principal */
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Logo */
+.footer-logo {
+  width: 130px;
+  height: auto;
+  border-radius: 14px;
+  object-fit: cover;
+  filter: brightness(1.2);
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.footer-logo:hover {
+  transform: scale(1.08);
+  filter: brightness(1.35);
+}
+
+/* título */
+.footer-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 16px 0 10px;
+  background: linear-gradient(90deg, #ffffff, #a8baff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ícones */
+.footer-icons {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin: 18px 0 24px;
+}
+
+.footer-icons a {
+  color: #e3e8ff;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.footer-icons a:hover {
+  transform: translateY(-4px) scale(1.15);
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+/* endereço */
+.footer-text {
+  font-size: 0.95rem;
+  color: #d8dcff;
+  margin-bottom: 22px;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+}
+
+/* linha divisória */
+.footer-divider {
+  width: 85%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 22px auto;
+  backdrop-filter: blur(2px);
+}
+
+/* direitos autorais */
+.footer-bottom {
+  font-size: 0.85rem;
+  color: #bfc9ff;
+}
+
+.footer-bottom a {
+  color: #c7d5ff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-bottom a:hover {
+  color: #ffffff;
 }

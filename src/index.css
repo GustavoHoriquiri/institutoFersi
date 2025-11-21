@@ -1,53 +1,102 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body{
-    background: #F5F5F5;
-    font-family: 'Montserrat', sans-serif;
-}
-a{
-    text-decoration: none;
-    color: inherit;
-    line-height: 1;
-    cursor: pointer;
-}
-.container{
-    padding-left: 10%;
-    padding-right: 10%;
-}
-.btn{
-    background: #FFF;
-    color: #212121;
-    padding: 14px 25px;
-    font-size: 14px;
-    border-radius: 30px;
-    cursor: pointer;
-    border: 0;
-    outline: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Montserrat', sans-serif;
-}
-.btn img{
-    width: 20px;
-    margin-left: 10px;
-}
-.btn.dark-btn{
-    background: #212EA0;
-    color: #fff;
+/* ===============================
+   RESET E CONFIGURAÇÃO GLOBAL
+   =============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/*-------media query--------*/
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #f7f8fc;
+  overflow-x: hidden;
+}
 
-@media (max-width: 1200px){
-    .container{
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-    .btn{
-        padding: 14px 22px;
-    }
+
+/* Remove possíveis respiros extras e faz o footer colar */
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ===============================
+   ELEMENTOS GERAIS
+   =============================== */
+
+a {
+  text-decoration: none;
+  color: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.container {
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+.btn {
+  background: #fff;
+  color: #212121;
+  padding: 14px 25px;
+  font-size: 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  border: 0;
+  outline: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.btn img {
+  width: 20px;
+  margin-left: 10px;
+}
+
+.btn.dark-btn {
+  background: #212ea0;
+  color: #fff;
+}
+
+/* ===============================
+   FUNDO ALTERNADO DAS SEÇÕES
+   =============================== */
+
+
+
+/* ===============================
+   RESPONSIVIDADE
+   =============================== */
+
+@media (max-width: 1200px) {
+.container {
+  padding-left: 3%;
+  padding-right: 3%;
+}
+
+
+  .btn {
+    padding: 14px 22px;
+  }
+
+  .section-alt {
+    padding: 60px 0;
+  }
+}
+*, *::before, *::after {
+  font-family: 'Montserrat', sans-serif !important;
+}
+body {
+  overflow-x: hidden;
 }

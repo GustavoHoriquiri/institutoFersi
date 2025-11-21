@@ -1,41 +1,260 @@
-.hero{
-    width: 100%;
-    min-height: 100vh;
-    background: linear-gradient(rgba(0, 0, 0, 0.7),rgba(8,0,58,0.7)), url('../../assets/hero.png');
-    background-size: cover;
-    background-position: center;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.hero-text{
-    text-align: center;
-    max-width: 800px;
-    font-family: 'Montserrat', sans-serif;
-}
-.hero-text h1{
-    font-size: 60px;
-    font-weight: 600;
-    font-family: 'Montserrat', sans-serif;
-}
-.hero-text p{
-    max-width: 700px;
-    margin: 10px auto 20px;
-    line-height: 1.4;
-    font-family: 'Montserrat', sans-serif;
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  background: 
+    linear-gradient(120deg, rgba(5, 10, 50, 0.85), rgba(0, 20, 90, 0.8)),
+    url("../../assets/hero.png");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  overflow: hidden;
+  position: relative;
 }
 
-/*-------media query--------*/
+/* 🔹 Partículas suaves no fundo (efeito “rede neural”) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent 60%),
+              radial-gradient(circle at 70% 70%, rgba(100,150,255,0.05), transparent 70%);
+  background-size: 200% 200%;
+  animation: floatLights 18s ease-in-out infinite alternate;
+  z-index: 0;
+}
 
-@media (max-width: 850px){
-    .hero-text h1{
-        font-size: 30px;
-        max-width: 400px;
-        margin: auto;
-    }
-    .hero-text p{
-        font-size: 14px;
-        margin: 15px auto 30px;
-    }
+@keyframes floatLights {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ✨ Efeito de brilho girando levemente (só percebe se observar) */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(0, 0, 0, 0) 40%,
+    rgba(255, 255, 255, 0.1),
+    rgba(0, 0, 0, 0) 80%
+  );
+  animation: rotateLight 20s linear infinite;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+@keyframes rotateLight {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===============================
+   TEXTO PRINCIPAL
+   =============================== */
+.hero-text {
+  max-width: 850px;
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text h1 {
+  font-size: 4.2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffffff, #c7d4ff, #8ca5ff);
+  background-clip: text; /* ✅ padrão */
+  -webkit-background-clip: text; /* compatibilidade com Chrome/Safari */
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 24px;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  letter-spacing: 0.6px;
+  line-height: 1.15;
+  animation: glowText 4s ease-in-out infinite alternate;
+}
+
+@keyframes glowText {
+  0% {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.25));
+  }
+  100% {
+    filter: drop-shadow(0 0 10px rgba(100, 140, 255, 0.5));
+  }
+}
+
+.hero-text p {
+  max-width: 800px;
+  margin: 0 auto 50px;
+  line-height: 1.7; /* 🔹 mais espaçado para leitura */
+  font-size: 1.25rem; /* 🔹 maior e mais visível */
+  color: #e8ecff;
+  font-weight: 500;
+  opacity: 0.95;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* ===============================
+   BOTÕES / CARDS
+   =============================== */
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- Card base --- */
+.hero-card {
+  background: rgba(255, 255, 255, 0.95);
+  color: #00144f;
+  border-radius: 18px;
+  width: 290px;
+  height: 170px;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.3, 1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-top: 4px solid #4450ff;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: cardEntrance 1.4s ease forwards;
+}
+
+.hero-card:nth-child(1) {
+  animation-delay: 0.4s;
+}
+.hero-card:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+@keyframes cardEntrance {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* --- Reflexo dinâmico */
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero-card:hover::before {
+  opacity: 1;
+  animation: shimmer 1.8s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(360deg);
+  }
+}
+
+.hero-card:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+  border-top: 4px solid #6e79ff;
+}
+
+/* --- Título e texto --- */
+.hero-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hero-card p {
+  color: #555;
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* --- Efeito de foco suave ao passar o mouse */
+.hero-card:hover h3 {
+  color: #2430c9;
+  transition: color 0.3s ease;
+}
+
+.hero-card:hover p {
+  color: #444;
+}
+
+/* ===============================
+   RESPONSIVO
+   =============================== */
+@media (max-width: 850px) {
+  .hero-text h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-text p {
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+  }
+
+  .hero-card {
+    width: 90%;
+    height: 150px;
+  }
+
+  .hero-buttons {
+    gap: 25px;
+  }
 }

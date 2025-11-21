@@ -1,132 +1,257 @@
-/* Login.css */
+/* ===============================
+   CONTAINER PRINCIPAL (FUNDO ESCURO)
+   =============================== */
 .login-container {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.5);
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(10, 15, 50, 0.45);
+  backdrop-filter: blur(6px);
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 99999;
+  animation: fadeInBg 0.4s ease;
 }
 
+@keyframes fadeInBg {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===============================
+   CAIXA DO LOGIN
+   =============================== */
 .login-box {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-  width: 350px;
+  background: #ffffff;
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 2.5rem 2.8rem;
+  width: 430px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(230, 230, 255, 0.6);
+  animation: floatIn 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  font-family: "Montserrat", sans-serif;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===============================
+   CABEÇALHO (TÍTULO E BOTÃO CLOSE)
+   =============================== */
+.title-login {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.title-login h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #1c1f7a, #2f44e0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.button-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: #1c1f7a;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.button-close:hover {
+  transform: rotate(90deg);
+  color: #2f44e0;
+}
+
+/* ===============================
+   INPUT GROUPS
+   =============================== */
+.input-group {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  position: relative;
-  z-index: 10000;
+  margin-bottom: 1.1rem;
 }
 
-.login-box h2 {
-  text-align: center;
-  color: #007bff;
+.input-group label {
+  font-weight: 600;
+  color: #000f38;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
 }
 
-.login-box label {
-  display: flex;
-  flex-direction: column;
-  font-weight: bold;
+.input {
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid #d1d4ff;
+  background: #f5f7ff;
+  padding: 0 14px;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  transition: all 0.3s ease;
 }
 
+.input:focus {
+  border-color: #2f44e0;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(47, 68, 224, 0.25);
+}
+
+/* ===============================
+   SENHA COM ÍCONE "OLHO"
+   =============================== */
 .senha-input {
   position: relative;
-}
-
-.senha-input input {
-  width: 100%;
-  padding-right: 2.5rem;
-
+  margin-bottom: 1.5rem;
 }
 
 .show-hide {
   position: absolute;
-  right: 0.5rem;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
   cursor: pointer;
-  height: 24px;
-  width: 24px;
+  width: 20px;
+  opacity: 0.6;
+  transition: 0.3s;
 }
 
-.options {
+.show-hide:hover {
+  opacity: 1;
+}
+
+/* ===============================
+   LEMBRE-SE DE MIM / ESQUECI SENHA
+   =============================== */
+.remember {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  align-items: flex-start;
+  margin-bottom: 1.4rem;
+  flex-wrap: wrap;
 }
 
-button {
-  background: #212EA0;
-  border: none;
-  padding: 0.75rem;
-  border-radius: 6px;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.cadastro-link {
-  text-align: center;
-  font-size: 0.85rem;
-  color: #d40050;
-  text-decoration: none;
-  margin-top: 0.5rem;
-}
-
-.input-container {
+.remember-left {
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.input{
-  padding-left: 12px;
-  height: 40px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  outline: none;
-  width: 100%;
-  margin: 6px 0px;
-}
-
-.remember{
-  display: flex;
-  gap: 8px;
-  flex-direction: row;
-}
-
-.sign-up{
-  text-align: center;
-  margin-top: 8px;
-  background: none;
-  padding: 0;
-  color: #212EA0;
-}
-
-.button-close{
-  background: none;
-  color: #212EA0;
-}
-
-.title-login{
-  display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #000f38;
+  font-weight: 500;
 }
 
-.title-login h2 {
-  color: #212EA0
+.remember-left input {
+  accent-color: #2f44e0;
+  transform: scale(1.05);
 }
 
 .esqueci-senha {
-  font-size: 13px;
-  color: #212EA0
+  font-size: 0.88rem;
+  color: #1c1f7a;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+  position: relative;
+  top: 3px;
 }
 
+.esqueci-senha:hover {
+  color: #3b53ff;
+  text-decoration: underline;
+}
 
+/* ===============================
+   BOTÕES
+   =============================== */
+button {
+  font-family: "Montserrat", sans-serif;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Botão principal */
+button[type="submit"] {
+  background: linear-gradient(90deg, #2f44e0, #1c1f7a);
+  padding: 1rem;
+  width: 100%;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(47, 68, 224, 0.3);
+  font-size: 0.95rem;
+  position: relative;
+  overflow: hidden;
+}
+
+button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: all 0.4s;
+}
+
+button[type="submit"]:hover::after {
+  left: 100%;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, #3b53ff, #1a1f9d);
+}
+
+/* Botão de cadastro */
+.sign-up {
+  display: block;
+  text-align: center;
+  background: none;
+  color: #1c1f7a;
+  font-weight: 600;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.sign-up:hover {
+  color: #3b53ff;
+  text-decoration: underline;
+}
+
+/* ===============================
+   RESPONSIVIDADE
+   =============================== */
+@media (max-width: 480px) {
+  .login-box {
+    width: 90%;
+    padding: 2rem;
+  }
+}

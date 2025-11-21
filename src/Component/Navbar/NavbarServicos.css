@@ -1,0 +1,53 @@
+.navbar-servicos {
+  background: linear-gradient(180deg, #1a27a0 0%, #0c155f 100%);
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo + título alinhados */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-logo {
+  height: 35px; /* 🔥 menor e mais proporcional */
+  width: 35px; /* define largura fixa */
+  object-fit: contain; /* mantém proporção sem distorcer */
+  border-radius: 8px;
+  background-color: transparent;
+  flex-shrink: 0; /* impede de deformar com o texto */
+}
+
+.navbar-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+}
+
+/* Botão voltar */
+.btn-voltar {
+  background: #ffffff;
+  color: #0d1b73;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.btn-voltar:hover {
+  background: #f1f1f1;
+  transform: translateY(-2px);
+}
